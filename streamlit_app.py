@@ -1,5 +1,6 @@
 """AI Squad local Streamlit chatbot."""
 import streamlit as st
+import streamlit.components.v1 as components
 import providers, vault
 
 st.set_page_config(page_title="AI Squad", page_icon="🤖", layout="wide")
@@ -37,7 +38,22 @@ with st.sidebar:
         st.write(f"🟢 **{name}** · {providers.model_status(router,name)}")
     if st.button("New conversation",use_container_width=True): st.session_state.messages=[]; st.rerun()
 
-st.markdown('<div class="hero"><h1>AI Squad</h1><p>Chat with your AI team, compare answers, and debate difficult questions in one place.</p></div>',unsafe_allow_html=True)
+components.html("""
+<style>
+*{box-sizing:border-box}body{margin:0;background:transparent;font-family:Arial,sans-serif;overflow:hidden}
+.scene{height:245px;position:relative;overflow:hidden;border-radius:26px;border:1px solid #ffffff99;background:linear-gradient(135deg,#f2d4e2,#a88fda 48%,#5d56a9);box-shadow:inset 0 1px #fff9,0 6px 0 #443879,0 25px 60px #190f3f99;transition:transform .12s ease}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff38,transparent 42%);pointer-events:none}
+.title{position:absolute;z-index:3;left:32px;top:36px;color:white;text-shadow:0 3px 5px #3d246c99}.title h1{font-size:42px;margin:0 0 8px}.title p{font-size:17px;margin:0}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#d7d0ff 25%,#8068cf 58%,#321c7566 72%,transparent 73%);box-shadow:inset -15px -18px 28px #43238b77,0 15px 28px #28145d66;animation:float 6s ease-in-out infinite}.one{width:85px;height:85px;right:18%;top:28px}.two{width:42px;height:42px;right:8%;bottom:28px;animation-delay:-2s}.three{width:28px;height:28px;left:62%;bottom:35px;animation-delay:-4s}@keyframes float{50%{transform:translateY(-13px) rotate(12deg)}}
+.pill{position:absolute;right:28px;bottom:24px;padding:13px 18px;border-radius:18px;color:white;background:linear-gradient(135deg,#47329e,#8e54da);box-shadow:0 6px 0 #3a267d,0 12px 24px #32136d66;font-size:15px}
+</style><div class="scene" id="scene"><div class="title"><h1>AI Squad</h1><p>Chat with your AI team, compare answers, and debate difficult questions.</p></div><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div><div class="pill">Move your cursor ✦</div></div>
+<script>
+const s=document.getElementById('scene');let last=0;
+function tilt(x,y){const r=s.getBoundingClientRect(),dx=(x-r.left-r.width/2)/r.width,dy=(y-r.top-r.height/2)/r.height;const now=performance.now();if(now-last<28)return;last=now;s.style.transform=`perspective(900px) rotateX(${-dy*3}deg) rotateY(${dx*4}deg) translate(${dx*2}px,${dy*2}px)`;}
+s.addEventListener('pointermove',e=>tilt(e.clientX,e.clientY));s.addEventListener('pointerleave',()=>s.style.transform='');
+window.addEventListener('deviceorientation',e=>{if(e.gamma!=null)tilt(innerWidth/2+e.gamma*8,innerHeight/2+e.beta*3)});
+</script>
+""",height=260,scrolling=False)
 cols=st.columns(4)
 for col,title,value in zip(cols,("Active model","Messages","Memory","Mode"),(target,len(st.session_state.messages),"Ready","Debate" if debate else "Chat")):
     col.markdown(f'<div class="metric"><small>{title}</small><strong>{value}</strong></div>',unsafe_allow_html=True)
