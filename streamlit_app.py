@@ -3,7 +3,16 @@ import streamlit as st
 import providers, vault
 
 st.set_page_config(page_title="AI Squad", page_icon="🤖", layout="wide")
-st.markdown("""<style>.stApp{background:radial-gradient(circle at 15% 0%,#1b3150,#0d111a 45%)}[data-testid=stSidebar]{background:#0a0f18}.hero{padding:24px 28px;border:1px solid #304866;border-radius:20px;background:linear-gradient(135deg,#1d3049,#172236);box-shadow:0 18px 45px #0005}.hero h1{margin:0;color:#f1f5fb}.hero p{color:#a9b8cc}.metric{background:linear-gradient(145deg,#23344c,#192536);border:1px solid #385271;border-radius:15px;padding:16px}.metric small{color:#9db0c8;text-transform:uppercase}.metric strong{display:block;color:#74e3c2;font-size:1.4rem;margin-top:5px}</style>""", unsafe_allow_html=True)
+st.markdown("""<style>
+.stApp{background:radial-gradient(circle at 15% 0%,#28466b 0,#0d111a 42%,#080b11 100%)}
+[data-testid=stSidebar]{background:linear-gradient(180deg,#0b1320,#080c13);border-right:1px solid #304866}
+.hero{position:relative;padding:28px 32px;border:1px solid #496887;border-radius:22px;background:linear-gradient(135deg,#294667,#172236);box-shadow:inset 0 1px #ffffff22,0 4px 0 #0a1019,0 20px 48px #0008;transform:translateY(-2px)}
+.hero:after{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(120deg,#ffffff12,transparent 40%);pointer-events:none}
+.hero h1{margin:0;color:#f1f5fb;text-shadow:0 2px 3px #0008}.hero p{color:#b7c8dd}
+.metric{background:linear-gradient(145deg,#2b4664 0%,#1b2b42 48%,#142033 100%);border:1px solid #4a6c8d;border-radius:16px;padding:17px;box-shadow:inset 0 1px #ffffff20,0 3px 0 #09111c,0 12px 24px #0007;transition:transform .18s ease,box-shadow .18s ease}
+.metric:hover{transform:translateY(-5px);box-shadow:inset 0 1px #ffffff2b,0 5px 0 #09111c,0 22px 34px #0009}
+.metric small{color:#a9bdd5;text-transform:uppercase;letter-spacing:.08em}.metric strong{display:block;color:#74e3c2;font-size:1.45rem;margin-top:6px;text-shadow:0 2px 8px #74e3c244}
+</style>""", unsafe_allow_html=True)
 
 @st.cache_resource
 def load_router():
