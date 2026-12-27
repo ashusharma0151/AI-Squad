@@ -21,7 +21,10 @@ st.markdown("""<style>
 def load_router():
     router=providers.Router(report=lambda _:None)
     try: keys, enabled=vault.read(); router.keys.update(keys)
-    except Exception: enabled=set()
+    except Exception:
+        # Streamlit Cloud supplies secrets as environment variables; never
+        # persist or render them in the UI.
+        enabled={name for name, key in router.keys.items() if key}
     return router,enabled
 
 router, enabled=load_router()

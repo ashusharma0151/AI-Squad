@@ -7,15 +7,22 @@ import json, os, tempfile
 class Blob(c.Structure):
     _fields_ = [('size', w.DWORD), ('data', c.c_void_p)]
 
-lib = c.WinDLL('crypt32', use_last_error=True)
-free = c.WinDLL('kernel32').LocalFree
-free.argtypes = [c.c_void_p]
-free.restype = c.c_void_p
+try:
+    lib = c.WinDLL('crypt32', use_last_error=True)
+    free = c.WinDLL('kernel32').LocalFree
+    free.argtypes = [c.c_void_p]
+    free.restype = c.c_void_p
+except (AttributeError, OSError):
+    # Cloud runtimes are Linux-based.  The desktop vault remains DPAPI-backed;
+    # cloud deployments use environment/Streamlit secrets instead.
+    lib = None
+    free = None
 P = c.POINTER(Blob)
-for fn in (lib.CryptProtectData, lib.CryptUnprotectData):
-    fn.argtypes = [P,c.c_void_p,P,c.c_void_p,c.c_void_p,w.DWORD,P]
-    fn.restype = w.BOOL
-path = Path(os.environ['LOCALAPPDATA']) / 'AI Squad' / 'desktop.dpapi'
+if lib is not None:
+    for fn in (lib.CryptProtectData, lib.CryptUnprotectData):
+        fn.argtypes = [P,c.c_void_p,P,c.c_void_p,c.c_void_p,w.DWORD,P]
+        fn.restype = w.BOOL
+path = Path(os.environ.get('LOCALAPPDATA', str(Path.home() / '.local' / 'share'))) / 'AI Squad' / 'desktop.dpapi'
 PROVIDERS = {'Gemini', 'Groq', 'NVIDIA'}
 
 def validate(keys, enabled):
@@ -23,6 +30,8 @@ def validate(keys, enabled):
         raise ValueError('Invalid settings')
 
 def crypt(raw,protect):
+    if lib is None:
+        raise OSError('Windows DPAPI is unavailable in this runtime')
     buf = c.create_string_buffer(raw)
     source = Blob(len(raw),c.addressof(buf))
     output = Blob()
