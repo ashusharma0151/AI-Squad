@@ -87,3 +87,7 @@ The sidebar checks configured providers at startup and about once a minute while
 Checks use provider model lists, local Ollama tags and the connected Kaggle kernel status. They do not send chats, memory, PDF content or generation requests. Availability does not guarantee remaining inference quota. An idle Kaggle kernel may still need the GPU Lab setup cell rerun.
 
 If a direct cloud request fails, the same prompt is retried locally once. Local-only questions are never redirected to cloud providers. Refusals do not trigger retries. Everyone continues without duplicate answers. Debates preserve prior contributions but skip failed participants for subsequent rounds. If only one remains, it gives a single answer without a vote. Availability checks can restore a recovered provider for the next turn. For an expired Kaggle URL reconnect via Manage models > Kaggle 14B.
+
+## Local Streamlit chatbot
+
+Install the optional browser interface with `python -m pip install -r requirements-streamlit.txt`, then run `streamlit run streamlit_app.py`. It reuses the existing provider settings and opens locally in your browser.
