@@ -1,0 +1,9 @@
+.git
+.github
+__pycache__
+build
+dist
+sessions
+*.dpapi
+*.log
+.env
