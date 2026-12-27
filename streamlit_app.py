@@ -4,11 +4,13 @@ import providers, vault
 
 st.set_page_config(page_title="AI Squad", page_icon="🤖", layout="wide")
 st.markdown("""<style>
-.stApp{background:radial-gradient(circle at 15% 0%,#28466b 0,#0d111a 42%,#080b11 100%)}
+.stApp{background:radial-gradient(circle at 15% 0%,#f1d9e4 0,#b8b0d7 28%,#17243e 58%,#080b11 100%)}
 [data-testid=stSidebar]{background:linear-gradient(180deg,#0b1320,#080c13);border-right:1px solid #304866}
-.hero{position:relative;padding:28px 32px;border:1px solid #496887;border-radius:22px;background:linear-gradient(135deg,#294667,#172236);box-shadow:inset 0 1px #ffffff22,0 4px 0 #0a1019,0 20px 48px #0008;transform:translateY(-2px)}
-.hero:after{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(120deg,#ffffff12,transparent 40%);pointer-events:none}
-.hero h1{margin:0;color:#f1f5fb;text-shadow:0 2px 3px #0008}.hero p{color:#b7c8dd}
+.hero{position:relative;overflow:hidden;padding:38px 42px;border:1px solid #ffffff99;border-radius:26px;background:linear-gradient(135deg,#f2d4e2dd,#a88fdacc 48%,#5d56a9cc);box-shadow:inset 0 1px #fff9,0 5px 0 #443879,0 25px 60px #190f3f99;transform:translateY(-2px)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(.2px);background:radial-gradient(circle at 30% 25%,#fff9,#c9c1ff99 28%,#6751c455 65%,#fff0 70%);box-shadow:inset -16px -18px 30px #452a8a66,0 14px 26px #2b176855;pointer-events:none;animation:floatOrb 6s ease-in-out infinite}
+.hero:before{width:92px;height:92px;right:16%;top:18px}.hero:after{width:46px;height:46px;right:8%;bottom:20px;animation-delay:-2s}
+.hero h1{margin:0;color:#fff;text-shadow:0 3px 5px #3d246c99;font-size:2.4rem;position:relative;z-index:1}.hero p{color:#fff;position:relative;z-index:1}
+@keyframes floatOrb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(8deg)}}
 .metric{background:linear-gradient(145deg,#2b4664 0%,#1b2b42 48%,#142033 100%);border:1px solid #4a6c8d;border-radius:16px;padding:17px;box-shadow:inset 0 1px #ffffff20,0 3px 0 #09111c,0 12px 24px #0007;transition:transform .18s ease,box-shadow .18s ease}
 .metric:hover{transform:translateY(-5px);box-shadow:inset 0 1px #ffffff2b,0 5px 0 #09111c,0 22px 34px #0009}
 .metric small{color:#a9bdd5;text-transform:uppercase;letter-spacing:.08em}.metric strong{display:block;color:#74e3c2;font-size:1.45rem;margin-top:6px;text-shadow:0 2px 8px #74e3c244}
